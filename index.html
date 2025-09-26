@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payment Simple by Fuxxy</title>
+  <style>
+    /* CSS sama seperti versi sebelumnya */
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <div class="brand">Payment <span class="badge">fast response</span></div>
+        <a href="#pay" class="cta" id="toPayments">Continue to Payments ▶</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-content">
+        <h1>Pembayaran cepat, aman, gampang</h1>
+        <p>
+          Pilih metode pembayaran di bawah ini, lalu kirim bukti transfer ke WhatsApp admin.
+        </p>
+        <button class="cta" id="ctaStart">Continue to Payments ▶</button>
+      </div>
+      <div class="pfp-wrap">
+        <div class="pfp">
+          <img src="https://ibb.co.com/ZpsQ3nBV" alt="Foto profil / logo" />
+        </div>
+      </div>
+    </section>
+
+    <!-- PAYMENT SECTION -->
+    <section class="section" id="pay">
+      <h2>Metode Pembayaran</h2>
+
+      <div class="grid">
+        <!-- DANA -->
+        <article class="card">
+          <h3>DANA</h3>
+          <div class="row"><span class="pill">Instant • 24/7</span><button class="copy-btn" data-number="081218107869">Salin</button></div>
+          <div class="acct">
+            <div class="label">Nomor</div>
+            <div class="value">0812 1810 7869</div>
+            <div class="name">A/N : S***o T***o B***o</div>
+          </div>
+        </article>
+
+        <!-- GoPay -->
+        <article class="card">
+          <h3>GoPay</h3>
+          <div class="row"><span class="pill">Instant • 24/7</span><button class="copy-btn" data-number="085555555555">Salin</button></div>
+          <div class="acct">
+            <div class="label">Nomor</div>
+            <div class="value">0812 1810 7869</div>
+            <div class="name">A/N : Fuxxy</div>
+          </div>
+        </article>
+
+        <!-- QRIS -->
+        <article class="card">
+          <h3>QRIS</h3>
+          <div class="row"><span class="pill">Semua e-Wallet & Bank</span><button class="zoom-btn" id="openQris">Perbesar</button></div>
+          <div class="acct">
+            <div class="label">Atas Nama</div>
+            <div class="name">Toko Fuxxy</div>
+          </div>
+          <div class="qris-thumb">
+            <img id="qrisImg" src="qris.png" alt="QRIS" onerror="this.src='https://i.imgur.com/oqoS8Gf.png'">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MODAL QRIS -->
+    <div class="overlay" id="overlay">
+      <div class="modal">
+        <div class="modal-head">
+          <strong>QRIS • a.n. Toko Fuxxy</strong>
+          <button class="btn ghost" id="closeModal">✕</button>
+        </div>
+        <div class="modal-body">
+          <img id="qrisBig" src="qris.png" alt="QRIS Besar" />
+        </div>
+        <div class="modal-actions">
+          <button class="btn" id="waQris">Kirim via WhatsApp</button>
+          <button class="btn primary" id="closeModal2">Tutup</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>Payment Simple by Fuxxy • © <span id="y"></span></footer>
+  </main>
+
+  <div class="toast" id="toast">disalin</div>
+
+  <script>
+    const $ = (s, r=document) => r.querySelector(s);
+    const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+
+    // Copy number
+    $$('.copy-btn').forEach(btn => btn.addEventListener('click', async () => {
+      const number = btn.getAttribute('data-number');
+      try { await navigator.clipboard.writeText(number); toast('nomor disalin'); }
+      catch { toast('gagal menyalin'); }
+    }));
+
+    const toast = (message="disalin") => {
+      const el = $('#toast'); el.textContent = message; el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 1600);
+    };
+
+    // QRIS modal
+    const overlay = $('#overlay');
+    const openQris = () => overlay.classList.add('active');
+    const closeQris = () => overlay.classList.remove('active');
+    $('#openQris').addEventListener('click', openQris);
+    $('#closeModal').addEventListener('click', closeQris);
+    $('#closeModal2').addEventListener('click', closeQris);
+    overlay.addEventListener('click', e => { if(e.target === overlay) closeQris(); });
+
+    // Tombol WhatsApp
+    $('#waQris').addEventListener('click', () => {
+      const adminNumber = "6282113443806"; // ganti nomor WA kamu
+      const message = "Halo Admin, saya sudah transfer via QRIS. Berikut bukti pembayaran saya.";
+      window.open(`https://wa.me/${adminNumber}?text=${encodeURIComponent(message)}`, "_blank");
+    });
+
+    // Tahun footer
+    $('#y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
